@@ -1,1 +1,307 @@
-__CONTENT_INDEX__
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TouchpadSlider: trasforma i bordi del touchpad in tre cursori per volume, luminosità e avanti/indietro dei video. Prova interattiva nel browser.">
+  <meta name="theme-color" content="#070b16">
+  <title>TouchpadSlider — Tre cursori sul bordo del touchpad</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#prova">Vai alla prova</a>
+
+  <div class="screen" id="screen">
+    <header class="site-header wrap">
+      <a class="brand" href="#top" aria-label="TouchpadSlider, torna all'inizio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <rect x="3" y="4" width="18" height="16" rx="4" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M6.5 7.5v9" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+            <path d="M17.5 7.5v9" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round"/>
+            <path d="M7 17.5h10" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Touchpad<span class="brand-accent">Slider</span>
+      </a>
+      <nav class="site-nav" aria-label="Sezioni della pagina">
+        <a href="#prova">Prova</a>
+        <a href="#sul-computer">Sul computer</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <p class="eyebrow">Prova interattiva · funziona con mouse e dito</p>
+        <h1 id="hero-title">Tre cursori sul bordo del <span class="grad">touchpad</span>.</h1>
+        <p class="lead">Volume a destra, luminosità a sinistra, avanti e indietro per i video in basso. Non serve toccare i tasti: trascina lungo i bordi dell'area touchpad qui sotto.</p>
+        <ul class="chips" aria-label="Le tre zone del touchpad">
+          <li class="chip chip-brightness"><span class="dot"></span>Luminosità a sinistra</li>
+          <li class="chip chip-volume"><span class="dot"></span>Volume a destra</li>
+          <li class="chip chip-seek"><span class="dot"></span>Video in basso</li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#prova">Inizia la prova</a>
+          <a class="btn btn-ghost" href="#sul-computer">Come farlo sul computer</a>
+        </div>
+        <p class="honest-note" role="note">
+          <strong>Attenzione, sii onesto con te stesso:</strong> nel browser è una simulazione. Una pagina web non può cambiare il volume o la luminosità del sistema. Qui i cursori cambiano davvero il volume del video, la luminosità di questa pagina e la posizione del video.
+        </p>
+      </section>
+
+      <section id="prova" class="section wrap" aria-labelledby="prova-title">
+        <div class="section-head">
+          <p class="eyebrow">Prova</p>
+          <h2 id="prova-title">Usa i bordi come cursori</h2>
+          <p>Inizia il trascinamento dentro una delle tre zone colorate e muovi il mouse o il dito. Su e giù per volume e luminosità, a destra e a sinistra per il video. I valori cambiano in tempo reale.</p>
+        </div>
+
+        <div class="sim-grid">
+          <div class="card pad-card">
+            <div class="card-head">
+              <h3>Area touchpad</h3>
+              <button type="button" class="btn btn-small btn-ghost" id="resetBtn">Ripristina</button>
+            </div>
+
+            <div class="pad-wrap">
+              <div class="touchpad" id="touchpad" role="application"
+                aria-label="Area touchpad simulata. Bordo sinistro: luminosità. Bordo destro: volume. Bordo inferiore: avanti e indietro nel video.">
+                <div class="zone zone-brightness" data-zone="brightness">
+                  <span class="zone-label">Luminosità</span>
+                  <span class="zone-fill"></span>
+                </div>
+                <div class="zone zone-volume" data-zone="volume">
+                  <span class="zone-label">Volume</span>
+                  <span class="zone-fill"></span>
+                </div>
+                <div class="zone zone-seek" data-zone="seek">
+                  <span class="zone-label">Avanti / Indietro</span>
+                  <span class="zone-fill"></span>
+                </div>
+
+                <div class="pad-hint" aria-hidden="true">
+                  <span class="hint-title">Trascina lungo i bordi</span>
+                  <span class="hint-sub">Sinistra: luminosità · Destra: volume · Basso: video</span>
+                </div>
+
+                <div class="pad-hud" id="padHud" aria-hidden="true"></div>
+                <div class="pad-knob" id="padKnob" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <ul class="legend">
+              <li><span class="dot dot-brightness"></span><span><strong>Bordo sinistro</strong>: luminosità. Trascina in su per aumentare, in giù per diminuire.</span></li>
+              <li><span class="dot dot-volume"></span><span><strong>Bordo destro</strong>: volume. Trascina in su per aumentare, in giù per diminuire.</span></li>
+              <li><span class="dot dot-seek"></span><span><strong>Bordo inferiore</strong>: video. Trascina a destra per andare avanti, a sinistra per tornare indietro.</span></li>
+            </ul>
+          </div>
+
+          <div class="sim-side">
+            <div class="card video-card">
+              <div class="video-frame">
+                <video id="video" playsinline preload="auto" aria-label="Video di prova: trailer di Sintel">
+                  <source src="https://media.w3.org/2010/05/sintel/trailer.mp4" type="video/mp4">
+                  <source src="https://media.w3.org/2010/05/bunny/trailer.mp4" type="video/mp4">
+                  Il tuo browser non riesce a riprodurre questo video.
+                </video>
+              </div>
+              <div class="video-bar">
+                <button type="button" class="play-btn" id="playBtn" aria-label="Riproduci il video">
+                  <span class="icon-play" aria-hidden="true">▶</span>
+                  <span class="icon-pause" aria-hidden="true">❚❚</span>
+                </button>
+                <div class="video-info">
+                  <span class="video-title">Sintel — trailer</span>
+                  <span class="video-state" id="videoState">In pausa</span>
+                </div>
+                <span class="video-time" id="videoTime">00:00 / 00:00</span>
+              </div>
+            </div>
+
+            <div class="readouts">
+              <div class="readout readout-brightness">
+                <div class="readout-top">
+                  <label class="readout-name" for="brightnessRange">Luminosità</label>
+                  <span class="readout-value" id="brightnessValue">100%</span>
+                </div>
+                <div class="bar" aria-hidden="true"><span id="brightnessBar"></span></div>
+                <input type="range" id="brightnessRange" min="30" max="140" step="1" value="100" aria-label="Luminosità della pagina, in percentuale">
+              </div>
+
+              <div class="readout readout-volume">
+                <div class="readout-top">
+                  <label class="readout-name" for="volumeRange">Volume</label>
+                  <span class="readout-value" id="volumeValue">70%</span>
+                </div>
+                <div class="bar" aria-hidden="true"><span id="volumeBar"></span></div>
+                <input type="range" id="volumeRange" min="0" max="100" step="1" value="70" aria-label="Volume del video, in percentuale">
+              </div>
+
+              <div class="readout readout-seek">
+                <div class="readout-top">
+                  <label class="readout-name" for="seekRange">Avanti / Indietro video</label>
+                  <span class="readout-value" id="seekValue">00:00 / 00:00</span>
+                </div>
+                <div class="bar" aria-hidden="true"><span id="seekBar"></span></div>
+                <input type="range" id="seekRange" min="0" max="1000" step="1" value="0" aria-label="Posizione del video">
+              </div>
+            </div>
+
+            <p class="side-note">Le tre barre qui sopra sono cursori veri: puoi trascinarle anche con il mouse, la tastiera o il dito. Fanno la stessa cosa dei bordi del touchpad.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="sul-computer" class="section wrap" aria-labelledby="computer-title">
+        <div class="section-head">
+          <p class="eyebrow">Sul tuo computer</p>
+          <h2 id="computer-title">Come farlo davvero, fuori dal browser</h2>
+          <p>Nel browser è una simulazione. Per cambiare il volume e la luminosità veri del computer serve un programma che gira sul sistema operativo. Qui trovi la strada più semplice, passo per passo, con un'app di sistema o con uno script.</p>
+        </div>
+
+        <ol class="step-list">
+          <li class="card step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <h3>Scegli l'app di sistema o lo script</h3>
+              <p>Su Windows 11 puoi usare i gesti del touchpad già presenti nelle impostazioni. Su Linux e macOS, per i bordi veri e propri, serve uno script o un'app di terze parti. Trovi gli esempi nelle schede qui sotto.</p>
+            </div>
+          </li>
+          <li class="card step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <h3>Trova il touchpad e leggine i movimenti</h3>
+              <p>Il sistema riceve dal touchpad due numeri, <code>x</code> e <code>y</code>, da <code>0</code> al valore massimo. Su Linux, <code>libinput list-devices</code> mostra il nome del touchpad e <code>sudo libinput debug-events</code> mostra i movimenti in diretta. Su Windows e macOS, per leggere i bordi, serve uno script che parli con il touchpad.</p>
+            </div>
+          </li>
+          <li class="card step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <h3>Dividi il touchpad in tre zone</h3>
+              <p>Bordo destro (<code>x</code> vicino al massimo) per il volume. Bordo sinistro (<code>x</code> vicino a <code>0</code>) per la luminosità. Bordo basso (<code>y</code> vicino al massimo) per il video. Lascia libera la parte centrale, così il puntatore funziona come sempre.</p>
+            </div>
+          </li>
+          <li class="card step">
+            <span class="step-num" aria-hidden="true">4</span>
+            <div>
+              <h3>Trasforma il movimento in un comando</h3>
+              <p>Quando il dito sale o scende lungo un bordo, lo script calcola il nuovo valore e chiama il comando del sistema. Quando scorre sul bordo basso, manda avanti o indietro il video. Gli esempi sono nella tabella qui sotto.</p>
+            </div>
+          </li>
+          <li class="card step">
+            <span class="step-num" aria-hidden="true">5</span>
+            <div>
+              <h3>Prova, regola e avvia all'accensione</h3>
+              <p>Se il cursore è troppo veloce o troppo lento, cambia quanto movimento serve per arrivare da 0 a 100. Quando va bene, fai partire lo script all'accensione: su Linux mettilo nelle applicazioni di avvio, su Windows nella cartella <em>Esecuzione automatica</em>.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="os-grid">
+          <article class="card os-card">
+            <header class="os-head">
+              <span class="os-badge os-badge-win" aria-hidden="true">Win</span>
+              <h3>Windows 11, senza codice</h3>
+            </header>
+            <ol class="os-steps">
+              <li>Apri <strong>Impostazioni</strong> con <code>Win + I</code>.</li>
+              <li>Vai su <strong>Bluetooth e dispositivi</strong> → <strong>Touchpad</strong>.</li>
+              <li>Apri <strong>Gesti con 3 dita</strong> o <strong>Gesti con 4 dita</strong> e scegli <em>Cambia audio e volume</em> dal menu <em>Scorri</em>.</li>
+              <li>Scorri su e giù con 3 o 4 dita per il volume, a destra e a sinistra per cambiare brano o video.</li>
+            </ol>
+            <p class="os-note">Il touchpad deve essere di precisione. Windows non offre la luminosità e i bordi veri: per quelli serve uno script o un'app di terze parti. Le voci possono cambiare da un portatile all'altro.</p>
+          </article>
+
+          <article class="card os-card">
+            <header class="os-head">
+              <span class="os-badge os-badge-linux" aria-hidden="true">Linux</span>
+              <h3>Linux, con uno script</h3>
+            </header>
+            <ol class="os-steps">
+              <li>Installa gli strumenti: <code>sudo apt install python3-evdev brightnessctl playerctl</code> (su Fedora o Arch usa il gestore della tua distribuzione).</li>
+              <li>Trova il touchpad con <code>libinput list-devices</code> e guarda i movimenti con <code>sudo libinput debug-events</code>.</li>
+              <li>Scrivi uno script Python che divide il touchpad in tre zone e lancia i comandi della tabella qui sotto.</li>
+              <li>Avvia lo script nelle applicazioni di avvio di GNOME o KDE.</li>
+            </ol>
+            <p class="os-note">Questo è uno scheletro di esempio, non completo: va adattato al nome del tuo touchpad e provato.</p>
+            <pre><code># Scheletro di esempio per Linux
+from evdev import InputDevice, ecodes
+import subprocess
+
+pad = InputDevice("/dev/input/event5")  # da: libinput list-devices
+
+def comando(zona, valore):
+    if zona == "volume":
+        subprocess.run(["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", f"{valore}%"])
+    elif zona == "luminosita":
+        subprocess.run(["brightnessctl", "set", f"{valore}%"])
+    elif zona == "video":
+        subprocess.run(["playerctl", "position", "5+"])  # 5 secondi avanti
+
+# Leggi x e y del touchpad, scegli la zona, poi chiama comando().
+for evento in pad.read_loop():
+    if evento.type == ecodes.EV_ABS:
+        print(evento.code, evento.value)  # valori reali del tuo touchpad</code></pre>
+          </article>
+
+          <article class="card os-card">
+            <header class="os-head">
+              <span class="os-badge os-badge-mac" aria-hidden="true">Mac</span>
+              <h3>macOS, con un'app di terze parti</h3>
+            </header>
+            <ol class="os-steps">
+              <li>Apri <strong>Impostazioni di Sistema</strong> → <strong>Touchpad</strong> e guarda i gesti disponibili.</li>
+              <li>macOS non permette di usare i bordi del touchpad come cursori con le impostazioni standard.</li>
+              <li>Installa un'app di terze parti per i gesti, per esempio BetterTouchTool o Multitouch: si configura un gesto o una zona del touchpad e si abbina a volume, luminosità o avanti/indietro.</li>
+              <li>Controlla le autorizzazioni d'accesso richieste dall'app in <strong>Privacy e sicurezza</strong>.</li>
+            </ol>
+            <p class="os-note">Le app di terze parti possono essere a pagamento e i nomi dei gesti cambiano con le versioni. Leggi sempre le istruzioni dell'app.</p>
+          </article>
+        </div>
+
+        <div class="card table-card">
+          <h3>Comandi utili (esempi per Linux)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Cosa vuoi cambiare</th>
+                  <th scope="col">Comando di esempio</th>
+                  <th scope="col">Tasto equivalente</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Cosa vuoi cambiare">Volume</td>
+                  <td data-label="Comando di esempio"><code>wpctl set-volume @DEFAULT_AUDIO_SINK@ 50%</code></td>
+                  <td data-label="Tasto equivalente">Volume su / Volume giù</td>
+                </tr>
+                <tr>
+                  <td data-label="Cosa vuoi cambiare">Luminosità</td>
+                  <td data-label="Comando di esempio"><code>brightnessctl set 50%</code></td>
+                  <td data-label="Tasto equivalente">Fn + tasto luminosità del portatile</td>
+                </tr>
+                <tr>
+                  <td data-label="Cosa vuoi cambiare">Video avanti / indietro</td>
+                  <td data-label="Comando di esempio"><code>playerctl position 5+</code> oppure <code>playerctl position 5-</code></td>
+                  <td data-label="Tasto equivalente">Freccia destra / Freccia sinistra</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="os-note">I comandi funzionano con i programmi del desktop più comuni. Su altri sistemi o distribuzioni possono servire comandi diversi.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p><strong>TouchpadSlider</strong> · Progetto didattico in italiano. Nel browser è una simulazione, non controlla il sistema.</p>
+        <p class="footer-meta">Nessuna chiave e nessun dato personale nel sito. Il video di prova viene da un indirizzo esterno.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
